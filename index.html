@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Firevan | سفارش نوشیدنی</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Tahoma, Arial, sans-serif;
+      background: #f5f1eb;
+      color: #2d211b;
+    }
+
+    button,
+    input {
+      font: inherit;
+    }
+
+    button {
+      border: 0;
+      cursor: pointer;
+    }
+
+    .app {
+      max-width: 620px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background: #fffaf5;
+    }
+
+    header {
+      padding: 24px 18px;
+      color: white;
+      background: linear-gradient(135deg, #4a2418, #a85f36);
+      text-align: center;
+    }
+
+    header h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+    }
+
+    header p {
+      margin: 0;
+      opacity: 0.9;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      padding: 12px;
+      background: #fff;
+      border-bottom: 1px solid #eadfd6;
+    }
+
+    .tab {
+      flex: 1;
+      padding: 12px 8px;
+      border-radius: 12px;
+      color: #5d4134;
+      background: #f3ebe4;
+    }
+
+    .tab.active {
+      color: #fff;
+      background: #6e3524;
+    }
+
+    .section {
+      padding: 16px;
+    }
+
+    .section-title {
+      margin: 4px 0 14px;
+      font-size: 20px;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    .drink {
+      padding: 14px;
+      border: 1px solid #eadfd6;
+      border-radius: 16px;
+      background: white;
+    }
+
+    .drink h3 {
+      margin: 0 0 8px;
+      font-size: 16px;
+    }
+
+    .price {
+      margin-bottom: 12px;
+      color: #9b4c2d;
+      font-weight: bold;
+    }
+
+    .add-button,
+    .primary-button {
+      width: 100%;
+      padding: 11px;
+      border-radius: 10px;
+      color: white;
+      background: #6e3524;
+    }
+
+    .cart {
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 16px;
+      background: #f3ebe4;
+    }
+
+    .cart-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 0;
+      border-bottom: 1px solid #dfd0c5;
+    }
+
+    .cart-row:last-child {
+      border-bottom: 0;
+    }
+
+    .quantity {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .quantity button {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      color: white;
+      background: #9b4c2d;
+    }
+
+    .total {
+      display: flex;
+      justify-content: space-between;
+      margin: 14px 0;
+      font-weight: bold;
+    }
+
+    .chat {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      height: 270px;
+      margin-bottom: 10px;
+      padding: 12px;
+      overflow-y: auto;
+      border: 1px solid #eadfd6;
+      border-radius: 14px;
+      background: #fff;
+    }
+
+    .message {
+      max-width: 88%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      line-height: 1.8;
+      white-space: pre-line;
+    }
+
+    .bot {
+      align-self: flex-start;
+      background: #f3ebe4;
+    }
+
+    .user {
+      align-self: flex-end;
+      color: white;
+      background: #6e3524;
+    }
+
+    .chat-form {
+      display: flex;
+      gap: 8px;
+    }
+
+    .chat-form input {
+      min-width: 0;
+      flex: 1;
+      padding: 12px;
+      border: 1px solid #d9c9bd;
+      border-radius: 10px;
+      background: white;
+    }
+
+    .chat-form button {
+      padding: 0 16px;
+      border-radius: 10px;
+      color: white;
+      background: #6e3524;
+    }
+
+    .order-card {
+      margin-bottom: 12px;
+      padding: 15px;
+      border: 1px solid #eadfd6;
+      border-radius: 16px;
+      background: white;
+    }
+
+    .order-head {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-weight: bold;
+    }
+
+    .status {
+      display: inline-block;
+      padding: 5px 8px;
+      border-radius: 8px;
+      color: #6e3524;
+      background: #f5dfc9;
+      font-size: 12px;
+    }
+
+    .status-select {
+      width: 100%;
+      margin-top: 12px;
+      padding: 10px;
+      border: 1px solid #d9c9bd;
+      border-radius: 10px;
+      background: white;
+    }
+
+    .empty {
+      padding: 24px;
+      color: #765e50;
+      text-align: center;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    @media (max-width: 420px) {
+      .menu-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="app">
+    <header>
+      <h1>Firevan</h1>
+      <p>سفارش نوشیدنی کافه‌ون</p>
+    </header>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="customer">صفحه مشتری</button>
+      <button class="tab" data-tab="admin">پنل مدیریت</button>
+    </nav>
+
+    <section id="customer" class="section">
+      <h2 class="section-title">منوی نوشیدنی‌ها</h2>
+
+      <div id="menu" class="menu-grid"></div>
+
+      <div class="cart">
+        <h2 class="section-title">سبد سفارش</h2>
+        <div id="cart"></div>
+        <div id="cart-total" class="total"></div>
+        <button id="submit-order" class="primary-button">
+          ثبت و تأیید سفارش
+        </button>
+      </div>
+
+      <div style="margin-top: 22px;">
+        <h2 class="section-title">سفارش با گفتگو</h2>
+
+        <div id="chat" class="chat">
+          <div class="message bot">
+            سلام! من ایجنت سفارش‌گیری Firevan هستم.
+            می‌توانی مثلاً بنویسی: «یک لاته و دو چای می‌خواهم.»
+          </div>
+        </div>
+
+        <form id="chat-form" class="chat-form">
+          <input
+            id="chat-input"
+            type="text"
+            placeholder="مثلاً: یک اسپرسو و یک چای"
+            autocomplete="off"
+          >
+          <button type="submit">ارسال</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="admin" class="section hidden">
+      <h2 class="section-title">پنل مدیریت سفارش‌ها</h2>
+      <div id="orders"></div>
+    </section>
+  </main>
+
+  <script>
+    const menuItems = [
+      { id: "herbal", name: "دمنوش", price: 220000 },
+      { id: "tea", name: "چای", price: 100000 },
+      { id: "espresso", name: "اسپرسو", price: 180000 },
+      { id: "latte", name: "لاته", price: 250000 },
+      { id: "americano", name: "آمریکانو", price: 180000 },
+      { id: "hot-chocolate", name: "هات‌چاکلت", price: 250000 },
+      { id: "white-chocolate", name: "وایت‌چاکلت", price: 250000 }
+    ];
+
+    let cart = {};
+
+    const toman = number =>
+      new Intl.NumberFormat("fa-IR").format(number) + " تومان";
+
+    const getOrders = () =>
+      JSON.parse(localStorage.getItem("firevan_orders") || "[]");
+
+    const saveOrders = orders =>
+      localStorage.setItem("firevan_orders", JSON.stringify(orders));
+
+    function renderMenu() {
+      const menu = document.getElementById("menu");
+
+      menu.innerHTML = menuItems.map(item => `
+        <article class="drink">
+          <h3>${item.name}</h3>
+          <div class="price">${toman(item.price)}</div>
+          <button class="add-button" onclick="addToCart('${item.id}')">
+            افزودن به سفارش
+          </button>
+        </article>
+      `).join("");
+    }
+
+    function addToCart(id, quantity = 1) {
+      cart[id] = (cart[id] || 0) + quantity;
+      renderCart();
+    }
+
+    function changeQuantity(id, amount) {
+      cart[id] = (cart[id] || 0) + amount;
+
+      if (cart[id] <= 0) {
+        delete cart[id];
+      }
+
+      renderCart();
+    }
+
+    function renderCart() {
+      const cartElement = document.getElementById("cart");
+      const entries = Object.entries(cart);
+
+      if (!entries.length) {
+        cartElement.innerHTML =
+          '<div class="empty">هنوز نوشیدنی‌ای انتخاب نشده است.</div>';
+
+        document.getElementById("cart-total").innerHTML =
+          "<span>مبلغ کل</span><span>۰ تومان</span>";
+
+        return;
+      }
+
+      let total = 0;
+
+      cartElement.innerHTML = entries.map(([id, quantity]) => {
+        const item = menuItems.find(product => product.id === id);
+        const lineTotal = item.price * quantity;
+        total += lineTotal;
+
+        return `
+          <div class="cart-row">
+            <div>
+              <strong>${item.name}</strong>
+              <br>
+              <small>${toman(lineTotal)}</small>
+            </div>
+
+            <div class="quantity">
+              <button onclick="changeQuantity('${id}', 1)">+</button>
+              <span>${quantity}</span>
+              <button onclick="changeQuantity('${id}', -1)">−</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      document.getElementById("cart-total").innerHTML =
+        `<span>مبلغ کل</span><span>${toman(total)}</span>`;
+    }
+
+    function addChatMessage(text, type) {
+      const chat = document.getElementById("chat");
+      const message = document.createElement("div");
+
+      message.className = "message " + type;
+      message.textContent = text;
+
+      chat.appendChild(message);
+      chat.scrollTop = chat.scrollHeight;
+    }
+
+    function findQuantity(text, itemName) {
+      const numberWords = {
+        "یک": 1,
+        "یه": 1,
+        "دو": 2,
+        "سه": 3,
+        "چهار": 4,
+        "پنج": 5
+      };
+
+      const index = text.indexOf(itemName);
+      const beforeName = index >= 0 ? text.slice(Math.max(0, index - 12), index) : "";
+
+      for (const [word, number] of Object.entries(numberWords)) {
+        if (beforeName.includes(word)) {
+          return number;
+        }
+      }
+
+      const digitMatch = beforeName.match(/[0-9۰-۹]+/);
+
+      if (digitMatch) {
+        return parseInt(
+          digitMatch[0].replace(/[۰-۹]/g, digit =>
+            "۰۱۲۳۴۵۶۷۸۹".indexOf(digit)
+          ),
+          10
+        );
+      }
+
+      return 1;
+    }
+
+    function handleChat(text) {
+      const normalized = text.trim().replace(/ي/g, "ی").replace(/ك/g, "ک");
+
+      if (!normalized) {
+        return;
+      }
+
+      addChatMessage(normalized, "user");
+
+      const foundItems = menuItems.filter(item =>
+        normalized.includes(item.name)
+      );
+
+      if (!foundItems.length) {
+        addChatMessage(
+          "متوجه نوشیدنی موردنظر نشدم. لطفاً یکی از این موارد را بنویس: دمنوش، چای، اسپرسو، لاته، آمریکانو، هات‌چاکلت یا وایت‌چاکلت.",
+          "bot"
+        );
+        return;
+      }
+
+      foundItems.forEach(item => {
+        const quantity = findQuantity(normalized, item.name);
+        addToCart(item.id, quantity);
+      });
+
+      const summary = foundItems.map(item => {
+        const quantity = findQuantity(normalized, item.name);
+        return `${quantity} عدد ${item.name}`;
+      }).join(" و ");
+
+      addChatMessage(
+        `${summary} به سبد سفارش اضافه شد. اگر مورد دیگری نمی‌خواهی، از بخش سبد سفارش سفارش را تأیید کن.`,
+        "bot"
+      );
+    }
+
+    function submitOrder() {
+      const entries = Object.entries(cart);
+
+      if (!entries.length) {
+        alert("لطفاً ابتدا حداقل یک نوشیدنی انتخاب کن.");
+        return;
+      }
+
+      let total = 0;
+
+      const items = entries.map(([id, quantity]) => {
+        const item = menuItems.find(product => product.id === id);
+        total += item.price * quantity;
+
+        return {
+          name: item.name,
+          quantity,
+          unitPrice: item.price,
+          total: item.price * quantity
+        };
+      });
+
+      const orders = getOrders();
+
+      const order = {
+        id: 1001 + orders.length,
+        items,
+        total,
+        status: "جدید",
+        createdAt: new Date().toLocaleString("fa-IR")
+      };
+
+      orders.unshift(order);
+      saveOrders(orders);
+
+      cart = {};
+      renderCart();
+      renderOrders();
+
+      addChatMessage(
+        `سفارش شما با شماره ${order.id} ثبت شد. مبلغ کل: ${toman(order.total)}`,
+        "bot"
+      );
+
+      alert(`سفارش شماره ${order.id} با موفقیت ثبت شد.`);
+    }
+
+    function updateOrderStatus(orderId, status) {
+      const orders = getOrders();
+
+      const updatedOrders = orders.map(order =>
+        order.id === orderId
+          ? { ...order, status }
+          : order
+      );
+
+      saveOrders(updatedOrders);
+      renderOrders();
+    }
+
+    function renderOrders() {
+      const ordersElement = document.getElementById("orders");
+      const orders = getOrders();
+
+      if (!orders.length) {
+        ordersElement.innerHTML =
+          '<div class="empty">هنوز سفارشی ثبت نشده است.</div>';
+        return;
+      }
+
+      ordersElement.innerHTML = orders.map(order => `
+        <article class="order-card">
+          <div class="order-head">
+            <span>سفارش شماره ${order.id}</span>
+            <span class="status">${order.status}</span>
+          </div>
+
+          <div>
+            ${order.items.map(item => `
+              <div>
+                ${item.quantity} × ${item.name}
+                — ${toman(item.total)}
+              </div>
+            `).join("")}
+          </div>
+
+          <p><strong>مبلغ کل:</strong> ${toman(order.total)}</p>
+          <small>زمان ثبت: ${order.createdAt}</small>
+
+          <select
+            class="status-select"
+            onchange="updateOrderStatus(${order.id}, this.value)"
+          >
+            ${["جدید", "در حال آماده‌سازی", "آماده تحویل", "تحویل‌شده"]
+              .map(status => `
+                <option
+                  value="${status}"
+                  ${order.status === status ? "selected" : ""}
+                >
+                  ${status}
+                </option>
+              `).join("")}
+          </select>
+        </article>
+      `).join("");
+    }
+
+    document.querySelectorAll(".tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(item =>
+          item.classList.remove("active")
+        );
+
+        tab.classList.add("active");
+
+        document.getElementById("customer").classList.toggle(
+          "hidden",
+          tab.dataset.tab !== "customer"
+        );
+
+        document.getElementById("admin").classList.toggle(
+          "hidden",
+          tab.dataset.tab !== "admin"
+        );
+
+        renderOrders();
+      });
+    });
+
+    document.getElementById("submit-order").addEventListener(
+      "click",
+      submitOrder
+    );
+
+    document.getElementById("chat-form").addEventListener("submit", event => {
+      event.preventDefault();
+
+      const input = document.getElementById("chat-input");
+      handleChat(input.value);
+      input.value = "";
+      input.focus();
+    });
+
+    renderMenu();
+    renderCart();
+    renderOrders();
+  </script>
+</body>
+</html>
